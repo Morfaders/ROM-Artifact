@@ -1,0 +1,332 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/start_menu.gd" id="1_start_menu"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/start_menu_bg.jpg" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://bmwq71okiralb" path="res://assets/fonts/cinzel-latin-700-normal.woff2" id="3_cinzel"]
+
+[sub_resource type="Gradient" id="Gradient_left_scrim"]
+offsets = PackedFloat32Array(0, 0.55)
+colors = PackedColorArray(0, 0, 0, 0.75, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_left_scrim"]
+gradient = SubResource("Gradient_left_scrim")
+width = 256
+height = 8
+fill_from = Vector2(0, 0)
+fill_to = Vector2(1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.05, 0.05, 0.07, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.831373, 0.686275, 0.215686, 0.55)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.1, 0.085, 0.06, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.890196, 0.756863, 0.482353, 0.85)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.03, 0.03, 0.04, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.831373, 0.686275, 0.215686, 0.7)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_focus"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.05, 0.05, 0.07, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.890196, 0.756863, 0.482353, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.05, 0.05, 0.07, 0.4)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.831373, 0.686275, 0.215686, 0.25)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_settings"]
+bg_color = Color(0.1, 0.11, 0.13, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.52, 0.55, 1)
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[node name="StartMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_start_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.04, 0.05, 1)
+
+[node name="BackgroundImage" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="LeftScrim" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_left_scrim")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="MenuColumn" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.08
+anchor_top = 0.5
+anchor_right = 0.08
+anchor_bottom = 0.5
+offset_top = -190.0
+offset_right = 480.0
+offset_bottom = 190.0
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="MenuColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.890196, 0.756863, 0.482353, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_cinzel")
+theme_override_font_sizes/font_size = 60
+text = "Rome Artifacts"
+
+[node name="TitleSeparator" type="ColorRect" parent="MenuColumn"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.831373, 0.686275, 0.215686, 0.6)
+
+[node name="ContinueButton" type="Button" parent="MenuColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.752941, 1)
+theme_override_colors/font_hover_color = Color(0.890196, 0.756863, 0.482353, 1)
+theme_override_colors/font_pressed_color = Color(0.890196, 0.756863, 0.482353, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.890196, 0.756863, 0.482353, 1)
+theme_override_colors/font_focus_color = Color(0.890196, 0.756863, 0.482353, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.52, 0.46, 0.55)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+text = "Continue"
+
+[node name="RestartButton" type="Button" parent="MenuColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.752941, 1)
+theme_override_colors/font_hover_color = Color(0.890196, 0.756863, 0.482353, 1)
+theme_override_colors/font_pressed_color = Color(0.890196, 0.756863, 0.482353, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.890196, 0.756863, 0.482353, 1)
+theme_override_colors/font_focus_color = Color(0.890196, 0.756863, 0.482353, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.52, 0.46, 0.55)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+text = "New Game"
+
+[node name="TopRightButtons" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 48.0
+grow_horizontal = 0
+theme_override_constants/separation = 4
+
+[node name="SettingsButton" type="Button" parent="TopRightButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+text = "⚙"
+
+[node name="QuitButton" type="Button" parent="TopRightButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+text = "✕"
+
+[node name="SettingsPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 52.0
+offset_right = -8.0
+offset_bottom = 420.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_settings")
+
+[node name="SettingsVBox" type="VBoxContainer" parent="SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VolumeLabel" type="Label" parent="SettingsPanel/SettingsVBox"]
+layout_mode = 2
+text = "Master"
+
+[node name="VolumeSlider" type="HSlider" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicBusLabel" type="Label" parent="SettingsPanel/SettingsVBox"]
+layout_mode = 2
+text = "Music"
+
+[node name="MusicBusSlider" type="HSlider" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+value = 0.7
+
+[node name="VoiceBusLabel" type="Label" parent="SettingsPanel/SettingsVBox"]
+layout_mode = 2
+text = "Voices"
+
+[node name="VoiceBusSlider" type="HSlider" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="VfxBusLabel" type="Label" parent="SettingsPanel/SettingsVBox"]
+layout_mode = 2
+text = "VFX"
+
+[node name="VfxBusSlider" type="HSlider" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MuteCheck" type="CheckButton" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mute"
+
+[node name="FullscreenButton" type="CheckButton" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="SkipCombatCheck" type="CheckButton" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Skip combat animation"
+
+[node name="DebugLabel" type="Label" parent="SettingsPanel/SettingsVBox"]
+layout_mode = 2
+text = "Debug"
+
+[node name="DebugRestartButton" type="Button" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restart"

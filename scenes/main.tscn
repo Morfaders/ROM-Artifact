@@ -1,0 +1,441 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/ui/dialogue_bubble.gd" id="2_bubble"]
+[ext_resource type="PackedScene" path="res://scenes/ui/portrait_slot.tscn" id="3_slot"]
+[ext_resource type="Theme" path="res://assets/fonts/ui_theme.tres" id="4_theme"]
+[ext_resource type="Script" path="res://scripts/ui/group_drawer.gd" id="5_drawer"]
+[ext_resource type="FontFile" uid="uid://cqu3va0p4ecpv" path="res://assets/fonts/eb-garamond-latin-500-normal.woff2" id="6_garamond"]
+[ext_resource type="Script" path="res://scripts/ui/character_detail_panel.gd" id="7_detail"]
+[ext_resource type="Script" path="res://scripts/ui/card_drop_zone.gd" id="8_card_drop"]
+[ext_resource type="Script" path="res://scripts/ui/expanded_action_drop_zone.gd" id="9_expanded_drop"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]
+bg_color = Color(0.05, 0.04, 0.035, 0.90)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.75, 0.62, 0.34, 0.75)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_settings"]
+bg_color = Color(0.1, 0.11, 0.13, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.52, 0.55, 1)
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_turn_label"]
+bg_color = Color(0.1, 0.11, 0.13, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.52, 0.55, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_theme")
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.09, 0.1, 1)
+
+[node name="BackgroundImage" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="RootVBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="UpperHBox" type="HBoxContainer" parent="RootMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="GroupColumn" type="VBoxContainer" parent="RootMargin/RootVBox/UpperHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="StepHost" type="Control" parent="RootMargin/RootVBox/UpperHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BottomHBox" type="HBoxContainer" parent="RootMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="BottomCenter" type="VBoxContainer" parent="RootMargin/RootVBox/BottomHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="DialogueBubble" type="PanelContainer" parent="RootMargin/RootVBox/BottomHBox/BottomCenter"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+clip_contents = false
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+script = ExtResource("2_bubble")
+
+[node name="BubbleContent" type="VBoxContainer" parent="RootMargin/RootVBox/BottomHBox/BottomCenter/DialogueBubble"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="SpeakerLabel" type="Label" parent="RootMargin/RootVBox/BottomHBox/BottomCenter/DialogueBubble/BubbleContent"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.74, 0.46, 1)
+theme_override_fonts/font = ExtResource("6_garamond")
+theme_override_font_sizes/font_size = 21
+text = "Speaker"
+
+[node name="BodyLabel" type="Label" parent="RootMargin/RootVBox/BottomHBox/BottomCenter/DialogueBubble/BubbleContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.945, 0.910, 0.835, 1)
+theme_override_fonts/font = ExtResource("6_garamond")
+theme_override_font_sizes/font_size = 26
+theme_override_constants/line_spacing = 2
+text = "…"
+autowrap_mode = 3
+
+[node name="BubbleTip" type="ColorRect" parent="RootMargin/RootVBox/BottomHBox/BottomCenter/DialogueBubble"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(12, 8)
+layout_mode = 0
+offset_left = 40.0
+offset_top = 64.0
+offset_right = 52.0
+offset_bottom = 72.0
+mouse_filter = 2
+color = Color(0.05, 0.04, 0.035, 0.90)
+
+[node name="PortraitLine" type="HBoxContainer" parent="RootMargin/RootVBox/BottomHBox/BottomCenter"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 8
+
+[node name="GroupControls" type="HBoxContainer" parent="RootMargin/RootVBox/BottomHBox/BottomCenter/PortraitLine"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="GroupManageButton" type="Button" parent="RootMargin/RootVBox/BottomHBox/BottomCenter/PortraitLine/GroupControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+text = "⚙"
+
+[node name="PortraitRow" type="HBoxContainer" parent="RootMargin/RootVBox/BottomHBox/BottomCenter/PortraitLine"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PortraitSlot0" parent="RootMargin/RootVBox/BottomHBox/BottomCenter/PortraitLine/PortraitRow" instance=ExtResource("3_slot")]
+layout_mode = 2
+
+[node name="PortraitSlot1" parent="RootMargin/RootVBox/BottomHBox/BottomCenter/PortraitLine/PortraitRow" instance=ExtResource("3_slot")]
+layout_mode = 2
+
+[node name="PortraitSlot2" parent="RootMargin/RootVBox/BottomHBox/BottomCenter/PortraitLine/PortraitRow" instance=ExtResource("3_slot")]
+layout_mode = 2
+
+[node name="PortraitSlot3" parent="RootMargin/RootVBox/BottomHBox/BottomCenter/PortraitLine/PortraitRow" instance=ExtResource("3_slot")]
+layout_mode = 2
+
+[node name="PortraitSlot4" parent="RootMargin/RootVBox/BottomHBox/BottomCenter/PortraitLine/PortraitRow" instance=ExtResource("3_slot")]
+layout_mode = 2
+
+[node name="TurnColumn" type="VBoxContainer" parent="RootMargin/RootVBox/BottomHBox"]
+layout_mode = 2
+size_flags_vertical = 8
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="CardDropZone" type="Control" parent="RootMargin/RootVBox/BottomHBox/TurnColumn"]
+unique_name_in_owner = true
+top_level = true
+z_index = 1
+custom_minimum_size = Vector2(120, 180)
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("8_card_drop")
+
+[node name="TurnLabelBox" type="PanelContainer" parent="RootMargin/RootVBox/BottomHBox/TurnColumn"]
+custom_minimum_size = Vector2(120, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_turn_label")
+
+[node name="TurnLabel" type="Label" parent="RootMargin/RootVBox/BottomHBox/TurnColumn/TurnLabelBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "Turn 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextTurnButton" type="Button" parent="RootMargin/RootVBox/BottomHBox/TurnColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 15
+text = "Next Turn"
+
+[node name="ExpandedActionDropZone" type="Control" parent="."]
+unique_name_in_owner = true
+top_level = true
+z_index = 0
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("9_expanded_drop")
+
+[node name="TopRightButtons" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 48.0
+grow_horizontal = 0
+theme_override_constants/separation = 4
+
+[node name="SettingsButton" type="Button" parent="TopRightButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+text = "⚙"
+
+[node name="QuitButton" type="Button" parent="TopRightButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+text = "✕"
+
+[node name="SettingsPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 52.0
+offset_right = -8.0
+offset_bottom = 420.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_settings")
+
+[node name="SettingsVBox" type="VBoxContainer" parent="SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VolumeLabel" type="Label" parent="SettingsPanel/SettingsVBox"]
+layout_mode = 2
+text = "Master"
+
+[node name="VolumeSlider" type="HSlider" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicBusLabel" type="Label" parent="SettingsPanel/SettingsVBox"]
+layout_mode = 2
+text = "Music"
+
+[node name="MusicBusSlider" type="HSlider" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+value = 0.7
+
+[node name="VoiceBusLabel" type="Label" parent="SettingsPanel/SettingsVBox"]
+layout_mode = 2
+text = "Voices"
+
+[node name="VoiceBusSlider" type="HSlider" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="VfxBusLabel" type="Label" parent="SettingsPanel/SettingsVBox"]
+layout_mode = 2
+text = "VFX"
+
+[node name="VfxBusSlider" type="HSlider" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MuteCheck" type="CheckButton" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mute"
+
+[node name="FullscreenButton" type="CheckButton" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="SkipCombatCheck" type="CheckButton" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Skip combat animation"
+
+[node name="DebugLabel" type="Label" parent="SettingsPanel/SettingsVBox"]
+layout_mode = 2
+text = "Debug"
+
+[node name="DebugRestartButton" type="Button" parent="SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restart"
+
+[node name="GroupDrawer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_drawer")
+
+[node name="DrawerOverlay" type="ColorRect" parent="GroupDrawer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="DrawerPanel" type="Control" parent="GroupDrawer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 0
+mouse_filter = 0
+
+[node name="DrawerRail" type="ColorRect" parent="GroupDrawer/DrawerPanel"]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+color = Color(0.55, 0.57, 0.6, 0.55)
+
+[node name="DrawerCloseButton" type="Button" parent="GroupDrawer/DrawerPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+text = "⚙"
+
+[node name="DrawerScroll" type="ScrollContainer" parent="GroupDrawer/DrawerPanel"]
+unique_name_in_owner = true
+layout_mode = 0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="DrawerHeroList" type="VBoxContainer" parent="GroupDrawer/DrawerPanel/DrawerScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="CharacterDetailPanel" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_detail")
