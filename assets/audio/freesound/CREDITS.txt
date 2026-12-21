@@ -1,0 +1,17 @@
+Crédits Freesound - ROM Artifact
+Ce sont des aperçus HQ publics de Freesound convertis en WAV 16-bit 44,1 kHz avec ffmpeg, pas les fichiers originaux (l'original demande un compte Freesound).
+Attribution : les sons en CC-BY (Attribution) doivent créditer leur auteur.
+
+Catégorie | Fichier | Titre | Auteur | Licence | URL | Durée
+Clic | ui_click.wav | UI Click | EminYILDIRIM | Attribution 4.0 (CC-BY) | https://freesound.org/people/EminYILDIRIM/sounds/536108/ | 0,300 s
+Confirmation | ui_confirm.wav | UI Confirmation Alert, C4.wav | InspectorJ | Attribution 4.0 (CC-BY) | https://freesound.org/people/InspectorJ/sounds/403019/ | 1,362 s
+Ouverture de menu | menu_open.wav | Open menu | SpiceProgram | Attribution 3.0 (CC-BY) | https://freesound.org/people/SpiceProgram/sounds/383206/ | 0,938 s
+Fermeture de menu | menu_close.wav | UI Close | unfa | Creative Commons 0 (CC0) | https://freesound.org/people/unfa/sounds/584183/ | 0,277 s
+Notification | notification.wav | Notification Sound | yfjesse | Creative Commons 0 (CC0) | https://freesound.org/people/yfjesse/sounds/235911/ | 0,689 s
+Survol de bouton | button_hover.wav | Hover 1 | plasterbrain | Creative Commons 0 (CC0) | https://freesound.org/people/plasterbrain/sounds/237422/ | 0,230 s
+Erreur | error_buzz.wav | acess denied buzz | Jacco18 | Creative Commons 0 (CC0) | https://freesound.org/people/Jacco18/sounds/419023/ | 0,309 s
+Pièce ramassée | coin_pickup.wav | Coins 1 | AceOfSpadesProduc100 | Attribution 4.0 (CC-BY) | https://freesound.org/people/AceOfSpadesProduc100/sounds/341695/ | 0,451 s
+Whoosh | whoosh.wav | Whoosh | qubodup | Creative Commons 0 (CC0) | https://freesound.org/people/qubodup/sounds/60013/ | 0,426 s
+Interrupteur | toggle_switch.wav | Flashlight Click | dersuperanton | Attribution 4.0 (CC-BY) | https://freesound.org/people/dersuperanton/sounds/435845/ | 0,819 s
+
+Note de unfa (UI Close) : « I DO NOT GIVE CONSENT to using my sounds in training generative machine learning models. »

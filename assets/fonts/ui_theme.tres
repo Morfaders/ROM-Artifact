@@ -1,0 +1,16 @@
+[gd_resource type="Theme" load_steps=2 format=3]
+
+[ext_resource type="FontFile" uid="uid://cqu3va0p4ecpv" path="res://assets/fonts/eb-garamond-latin-500-normal.woff2" id="1_garamond"]
+
+[resource]
+default_font = ExtResource("1_garamond")
+Button/fonts/font = ExtResource("1_garamond")
+CheckButton/fonts/font = ExtResource("1_garamond")
+Label/fonts/font = ExtResource("1_garamond")
+LineEdit/fonts/font = ExtResource("1_garamond")
+MenuButton/fonts/font = ExtResource("1_garamond")
+OptionButton/fonts/font = ExtResource("1_garamond")
+PopupMenu/fonts/font = ExtResource("1_garamond")
+RichTextLabel/fonts/normal_font = ExtResource("1_garamond")
+TitleLabel/base_type = &"Label"
+TitleLabel/fonts/font = ExtResource("1_garamond")
