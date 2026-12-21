@@ -1,0 +1,31 @@
+# Godot 4
+.godot/
+.import/
+*.translation
+export_presets.cfg
+.mono/
+data_*/
+builds/
+export/
+*.tmp
+
+# Saves & logs
+save.json
+settings.cfg
+*.log
+
+# Travail interne, previews & banques de test
+previews/
+test_out/
+/audio/
+make_test_sounds.py
+synth_ui_sounds.py
+cursor_agent_template.md
+BRIEF_VOIX_GARDIENS.md
+TEXTES_VALIDES.md
+TODO.md
+cartes_rom_artifact.ods
+
+# IDEs
+.vscode/
+.idea/
